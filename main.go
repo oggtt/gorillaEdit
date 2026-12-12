@@ -23,7 +23,7 @@ func main() {
         return
     }
 
-    otherGo, err := os.ReadFile("datago/packagemain.txt")
+    otherGo, err := os.ReadFile("datago/import.txt")
     if err != nil {
         fmt.Println("Error:", err)
         return
