@@ -1,10 +1,24 @@
-This is c# to golang tool.
-For now, txt file to cli display.
+C# to Go Translator
 
-<history>
-2026 12 3 first commit
+This project aims to provide a simple translator that converts C# code into Go code.
+Features
 
-<point to the future>
-1 the translator for c# to go
-2 if you need to chage the C# code to Go code, you use this
-3 make as a software to be built
+    Reads source code from a text file
+    Outputs results to the command line (CLI)
+
+Development History
+2026-12-03
+
+    Initial project commit
+
+2026-12-13
+
+    Added file reading support
+    Implemented first-line reading functionality
+
+Roadmap
+
+    Develop a C# to Go code translator
+    Support more C# language features
+    Package the project as a buildable and distributable application
+    Improve code generation quality
