@@ -1,24 +1,45 @@
-C# to Go Translator
+# Minimal CLI Editor (Go Standard Library)
 
-This project aims to provide a simple translator that converts C# code into Go code.
-Features
+Goの標準ライブラリのみで実装した、最小構成のCLIテキストエディタです。  
+起動して文章を書き、**F1キー** でテキストファイルとして保存・終了します。既存ファイルの読み込み機能は省いています。
 
-    Reads source code from a text file
-    Outputs results to the command line (CLI)
+## 特徴
 
-Development History
-2026-12-03
+- **外部依存なし**: Goの標準ライブラリのみ（`go.mod` の外部モジュール不要）
+- **F1で保存終了**: 編集中の内容をまとめて書き出して終了
+- **基本的な編集操作**: Enter（改行）、Backspace（削除）、矢印キー（カーソル移動）
+- **出力先指定**: コマンド引数で保存先パスを指定可能（デフォルトは `memo.txt`）
 
-    Initial project commit
+## 動作環境
 
-2026-12-13
+- Go（近年のバージョン）
+- **Linux / macOS**（端末のrawモード切替に `stty` を使用しているため、Windowsには非対応）
 
-    Added file reading support
-    Implemented first-line reading functionality
+## 使い方
 
-Roadmap
+```bash
+# memo.txt に保存
+go run main.go
 
-    Develop a C# to Go code translator
-    Support more C# language features
-    Package the project as a buildable and distributable application
-    Improve code generation quality
+# 保存先を指定
+go run main.go output.txt
+```
+
+### 操作一覧
+
+| キー | 動作 |
+| :--- | :--- |
+| `F1` | 保存して終了 |
+| `Enter` | 改行 |
+| `Backspace` | 文字削除 / 行結合 |
+| 矢印キー | カーソル移動 |
+
+## 注意点・既知の制限
+
+- **F1のキーコード差異**: 端末エミュレータや設定によっては F1 が想定シーケンスと一致しない場合があります。
+- **全角文字のカーソル位置**: 表示幅を文字数（rune）基準で計算しているため、全角・半角混在時にカーソル位置がズレることがあります。
+- **上書き保存**: 指定したパスにそのまま書き出すため、既存ファイルがある場合は上書きされます。
+
+## ライセンス
+
+MIT License
